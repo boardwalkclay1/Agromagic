@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b29">
+  <meta name="description" content="A farm-inspired café in Stockbridge, Georgia, serving handcrafted botanical drinks and seasonal refreshments.">
+  <title>The Farm Café | Stockbridge, GA</title>
+  <style>
+    :root {
+      --forest: #263b29;
+      --leaf: #587448;
+      --cream: #f8f3e8;
+      --paper: #fffdf7;
+      --gold: #c9954c;
+      --ink: #283329;
+      --muted: #687468;
+      --border: #dedfce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--forest);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 15px #0002;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: #e8bd76; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      font-size: .9rem;
+    }
+
+    nav a:hover { color: #e8bd76; }
+
+    .cart-button, .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 19px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .cart-button {
+      background: var(--gold);
+      color: #211b10;
+    }
+
+    .hero {
+      padding: 105px 0;
+      background:
+        linear-gradient(110deg, #17281de8, #344a32c9),
+        radial-gradient(circle at 75% 40%, #a5ae75, #30432c);
+      color: white;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font: bold .8rem Arial, sans-serif;
+      color: #e9bd77;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.2rem);
+      line-height: 1.1;
+      max-width: 760px;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      font-size: 1.2rem;
+      color: #eee9db;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #211b10;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #fff9;
+    }
+
+    section { padding: 75px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .story {
+      background: var(--paper);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .story-art {
+      min-height: 330px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, #354c30, #859a66);
+      display: grid;
+      place-items: center;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      font-size: 2rem;
+    }
+
+    .story h2 { font-size: 2.5rem; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-art {
+      height: 155px;
+      display: grid;
+      place-items: center;
+      font-size: 3.5rem;
+      background: #e5ead9;
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .92rem;
+      flex: 1;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .add-button {
+      background: var(--forest);
+      color: white;
+      border: 0;
+      padding: 11px 15px;
+      border-radius: 7px;
+    }
+
+    .experience {
+      background: var(--forest);
+      color: white;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      border: 1px solid #ffffff35;
+      padding: 26px;
+      border-radius: 12px;
+    }
+
+    .feature h3 { color: #e8bd76; }
+
+    .visit {
+      text-align: center;
+      background: var(--paper);
+    }
+
+    .visit address {
+      font-style: normal;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      padding: 30px 0;
+      background: #17281d;
+      color: #d4ddce;
+      text-align: center;
+      font: .9rem Arial, sans-serif;
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 15px;
+      width: min(520px, 94vw);
+      max-height: 85vh;
+      overflow: auto;
+      padding: 26px;
+      box-shadow: 0 20px 70px #0006;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    dialog::backdrop { background: #0009; }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-line button {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 5px;
+      padding: 5px 10px;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.25rem;
+      margin: 22px 0;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cart-actions button {
+      padding: 12px 16px;
+      border-radius: 7px;
+      border: 0;
+    }
+
+    .notice {
+      padding: 12px;
+      background: #f0e8d5;
+      border-radius: 7px;
+      font: .85rem Arial, sans-serif;
+    }
+
+    @media (max-width: 800px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 550px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      nav { gap: 12px; }
+      .story-art { min-height: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    #homeTHE <span>FARM</span> CAFÉ</a>
+    <nav aria-label="Main navigation">
+      #storyOur Story</a>
+      #menuMenu</a>
+      #experienceExperience</a>
+      #visitVisit</a>
+      <button class="cart-button" id="cartButton">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Stockbridge, Georgia</div>
+      <h1>Rooted in the land.<br>Crafted for the soul.</h1>
+      <p>
+        A farm-inspired café where botanical traditions,
+        handcrafted drinks, and a love for the land come together.
+      </p>
+      <div class="actions">
+        #menuExplore Our Menu</a>
+        #storyMeet the Farm</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="container story-grid">
+      <div class="story-art">
+        <div>
+          🌿<br>
+          Grown with knowledge.<br>
+          Served with care.
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">The Story</div>
+        <h2>A Farmer's Knowledge, in Every Cup</h2>
+        <p>
+          This café concept is inspired by a farmer who understands
+          the land, the seasons, and the plants that grow around us.
+        </p>
+        <p>
+          We're creating a gathering place centered on
+          farm-inspired refreshments, botanical ingredients,
+          and a welcoming countryside atmosphere.
+        </p>
+        <p>
+          Our goal is simple: make the farm part of the experience,
+          from the first sip to the last conversation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Sample Menu</div>
+        <h2>The Botanical Drink Bar</h2>
+        <p>
+          A preview of our proposed apothecary-inspired drinks.
+          Recipes, ingredients, and prices are subject to change.
+        </p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">The Experience</div>
+        <h2>More Than a Cup of Coffee</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>🌱 Farm Knowledge</h3>
+          <p>
+            Learn about plants, ingredients, seasonal growing,
+            and the farmer's connection to the land.
+          </p>
+        </div>
+        <div class="feature">
+          <h3>☕ Crafted Drinks</h3>
+          <p>
+            Enjoy thoughtfully prepared botanical refreshments,
+            teas, coffee, and seasonal specialties.
+          </p>
+        </div>
+        <div class="feature">
+          <h3>📱 Easy Ordering</h3>
+          <p>
+            Our planned Wi-Fi ordering system will let guests
+            browse, order, and receive updates from their phones.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Our Location</div>
+        <h2>Come Find Your Roots</h2>
+        <p>Café concept in development. Not yet open to the public.</p>
+      </div>
+      <address>
+        4885 Cook Rd SW<br>
+        Stockbridge, GA 30281
+      </address>
+      https://www.google.com/maps/search/?api=1&amp;query=4885+Cook+Rd+SW+Stockbridge+GA+30281
+        View Location
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> The Farm Café. Working concept.</p>
+    <p>Customer ordering technology planned with Go Time Pocket Store.</p>
+  </div>
+</footer>
+
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <h2 id="cartTitle">Your Order</h2>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <span>Subtotal</span>
+    <span id="cartTotal">$0.00</span>
+  </div>
+  <p class="notice">
+    This is a menu and cart demonstration.
+    Orders and payments are not yet being accepted.
+  </p>
+  <div class="cart-actions">
+    <button id="closeCart">Continue Browsing</button>
+    <button class="btn-primary" disabled>
+      Checkout Coming Soon
+    </button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+
+const menu = [
+  {
+    id: "herbal-tea",
+    name: "Garden Herbal Tea",
+    description: "A comforting botanical tea blend.",
+    price: 4.50,
+    icon: "🌿"
+  },
+  {
+    id: "lavender-lemonade",
+    name: "Lavender Lemonade",
+    description: "Bright lemonade with floral lavender notes.",
+    price: 5.50,
+    icon: "🍋"
+  },
+  {
+    id: "honey-latte",
+    name: "Honey Farm Latte",
+    description: "Espresso, steamed milk, and honey.",
+    price: 6.00,
+    icon: "☕"
+  },
+  {
+    id: "hibiscus-cooler",
+    name: "Hibiscus Cooler",
+    description: "A refreshing hibiscus-based iced drink.",
+    price: 5.00,
+    icon: "🌺"
+  },
+  {
+    id: "ginger-spark",
+    name: "Ginger Spark",
+    description: "Ginger, citrus, and sparkling water.",
+    price: 5.50,
+    icon: "🫚"
+  },
+  {
+    id: "seasonal-special",
+    name: "Farmer's Seasonal Special",
+    description: "A rotating drink inspired by the season.",
+    price: 6.50,
+    icon: "🍓"
+  }
+];
+
+const cart = new Map();
+const money = value => "$" + value.toFixed(2);
+
+const menuGrid = document.getElementById("menuGrid");
+const cartDialog = document.getElementById("cartDialog");
+const cartItems = document.getElementById("cartItems");
+
+function renderMenu() {
+  menuGrid.replaceChildren();
+
+  for (const product of menu) {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const art = document.createElement("div");
+    art.className = "product-art";
+    art.textContent = product.icon;
+
+    const body = document.createElement("div");
+    body.className = "product-body";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = money(product.price);
+
+    const add = document.createElement("button");
+    add.className = "add-button";
+    add.textContent = "Add to Cart";
+    add.addEventListener("click", () => addToCart(product.id));
+
+    bottom.append(price, add);
+    body.append(title, description, bottom);
+    card.append(art, body);
+    menuGrid.append(card);
+  }
+}
+
+function addToCart(id) {
+  cart.set(id, (cart.get(id) || 0) + 1);
+  renderCart();
+  cartDialog.showModal();
+}
+
+function changeQuantity(id, difference) {
+  const next = (cart.get(id) || 0) + difference;
+  if (next <= 0) {
+    cart.delete(id);
+  } else {
+    cart.set(id, next);
+  }
+  renderCart();
+}
+
+function renderCart() {
+  cartItems.replaceChildren();
+
+  let total = 0;
+  let count = 0;
+
+  for (const product of menu) {
+    const quantity = cart.get(product.id) || 0;
+    if (!quantity) continue;
+
+    total += product.price * quantity;
+    count += quantity;
+
+    const line = document.createElement("div");
+    line.className = "cart-line";
+
+    const info = document.createElement("span");
+    info.textContent = `${product.name} × ${quantity}`;
+
+    const controls = document.createElement("div");
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "Remove one " + product.name);
+    minus.addEventListener("click", () => changeQuantity(product.id, -1));
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "Add one " + product.name);
+    plus.addEventListener("click", () => changeQuantity(product.id, 1));
+
+    const amount = document.createElement("span");
+    amount.textContent = " " + money(product.price * quantity) + " ";
+
+    controls.append(minus, amount, plus);
+    line.append(info, controls);
+    cartItems.append(line);
+  }
+
+  if (!count) {
+    const empty = document.createElement("p");
+    empty.textContent = "Your cart is empty.";
+    cartItems.append(empty);
+  }
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = money(total);
+}
+
+document.getElementById("cartButton").addEventListener("click", () => {
+  renderCart();
+  cartDialog.showModal();
+});
+
+document.getElementById("closeCart").addEventListener("click", () => {
+  cartDialog.close();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderMenu();
+renderCart();
+</script>
+
+</body>
+</html>
