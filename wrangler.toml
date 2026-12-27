@@ -1,0 +1,16 @@
+name = "gromagic"
+main = "src/worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+# All website assets now live outside public/
+[assets]
+directory = "./pages"
+binding = "ASSETS"
+run_worker_first = true
+
+# Existing AgroMajic D1 database
+[[d1_databases]]
+binding = "db_magic"
+database_name = "agromagic"
+database_id = "b8136e35-4061-496e-ba0b-4eb71c164eef"
