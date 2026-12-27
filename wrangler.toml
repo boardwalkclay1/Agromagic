@@ -5,7 +5,7 @@ workers_dev = true
 
 # All website assets now live outside public/
 [assets]
-directory = "./pages"
+directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
 
