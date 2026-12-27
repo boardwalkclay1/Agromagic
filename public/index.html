@@ -9,47 +9,46 @@
 
 <meta
   name="description"
-  content="AgroMagic is a community-powered farm, campground, festival, market, and gathering place in Stockbridge, Georgia."
+  content="AgroMagic is a community-powered farm, campground, festival, market, café, and gathering place in Stockbridge, Georgia."
 >
 
 <meta name="theme-color" content="#183c2b">
 
 <!-- OPEN GRAPH -->
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AgroMagic">
-
 <meta property="og:title"
       content="AgroMagic | Grow Something Wonderful Together">
-
 <meta property="og:description"
       content="Ten acres. Countless possibilities. Growing food, community, creativity, festivals, and connection together.">
-
 <meta property="og:url"
       content="https://agromagic.org">
-
 <meta property="og:image"
       content="https://agromagic.org/img/Agromajic_Fest_Share.jpg">
-
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AgroMagic Festival Logo">
 
 <!-- TWITTER -->
-
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AgroMagic | Grow Something Wonderful Together">
-<meta name="twitter:description" content="A farm, campground, festival, creative space, and community destination in Georgia.">
-<meta name="twitter:image" content="https://agromagic.org/img/Agromajic_Fest_Share.jpg">
+<meta name="twitter:title"
+      content="AgroMagic | Grow Something Wonderful Together">
+<meta name="twitter:description"
+      content="A farm, café, campground, festival, creative space, and community destination in Georgia.">
+<meta name="twitter:image"
+      content="https://agromagic.org/img/Agromajic_Fest_Share.jpg">
 
 <!-- ICONS -->
-
-<link rel="icon" type="image/png" sizes="512x512" href="/img/Agromajic-2.png">
-<link rel="apple-touch-icon" sizes="512x512" href="/img/Agromajic-2.png">
+<link rel="icon" type="image/png" sizes="512x512"
+      href="/img/Agromajic-2.png">
+<link rel="apple-touch-icon" sizes="512x512"
+      href="/img/Agromajic-2.png">
 <link rel="manifest" href="/manifest.webmanifest">
 
+<!-- STYLES -->
 <link rel="stylesheet" href="/css/style.css">
 
+<!-- SCRIPTS -->
 <script defer src="/js/config.js"></script>
 <script defer src="/js/site.js"></script>
 
@@ -57,42 +56,62 @@
 
 <body>
 
+<!-- ========================================
+     HEADER AND LOGO NAVIGATION
+======================================== -->
 <header class="site-header">
   <div class="wrap header-wrap">
+
     <a
       href="#"
       class="brand"
       onclick="document.body.classList.toggle('menu-open');return false;"
       aria-label="Open menu"
     >
-      <img src="/img/Agromajic-2.png" alt="AgroMagic Logo" class="logo">
+      <img
+        src="/img/Agromajic-2.png"
+        alt="AgroMagic Logo"
+        class="logo"
+      >
     </a>
 
     <div class="header-spacer"></div>
+
   </div>
 </header>
 
+<!-- ========================================
+     SIDE NAVIGATION
+======================================== -->
 <aside class="side-menu">
-  <nav class="side-nav">
+  <nav class="side-nav" aria-label="Main navigation">
+
     <a href="/">🏠 Home</a>
     <a href="/pages/about.html">🌱 Our Story</a>
     <a href="/pages/farm.html">🚜 The Farm</a>
+    <a href="/cafe/">☕ AgroMajic Farm Café</a>
     <a href="/pages/market.html">🛒 Market</a>
     <a href="/pages/workshops.html">🎓 Workshops</a>
     <a href="/pages/get-involved.html">🤝 Get Involved</a>
     <a href="/pages/donate.html">💚 Donate</a>
     <a href="/pages/festival.html">🎪 AgroMagic Fest</a>
+
   </nav>
 </aside>
 
 <main>
 
+<!-- ========================================
+     HERO
+======================================== -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
 
       <div class="hero-copy">
-        <span class="eyebrow">🌱 A Vision Taking Root In Georgia</span>
+        <span class="eyebrow">
+          🌱 A Vision Taking Root In Georgia
+        </span>
 
         <h1>
           Grow Something
@@ -105,13 +124,23 @@
           AgroMagic is creating a destination
           where food, agriculture, camping,
           art, music, wellness, education,
-          festivals, and community thrive
-          side by side.
+          festivals, a farm café, and community
+          thrive side by side.
         </p>
 
         <div class="buttons">
-          <a class="button" href="/pages/about.html">Discover Our Story →</a>
-          <a class="button secondary" href="/pages/get-involved.html">Get Involved →</a>
+          <a class="button" href="/pages/about.html">
+            Discover Our Story →
+          </a>
+
+          <a class="button secondary"
+             href="/pages/get-involved.html">
+            Get Involved →
+          </a>
+
+          <a class="button secondary" href="/cafe/">
+            Explore the Farm Café →
+          </a>
         </div>
       </div>
 
@@ -132,73 +161,200 @@
   </div>
 </section>
 
-<!-- ⭐ FIRST VIDEO SECTION (directly under hero) ⭐ -->
-<section class="video-section">
+<!-- ========================================
+     FIRST VIDEO
+======================================== -->
+<section class="video-section" id="in-season-video">
   <div class="wrap">
-    <h2>In‑Season Release</h2>
 
-    <video
-      src="https://github.com/boardwalkclay1/Agromagic/releases/download/pharm/in-season.mov"
-      controls
-      preload="metadata"
-      class="release-video"
-    ></video>
+    <div class="section-heading">
+      <span class="eyebrow">AgroMagic Media</span>
+      <h2>In-Season Release</h2>
+      <p>
+        A look into the creative energy, agricultural
+        inspiration, and growing AgroMagic vision.
+      </p>
+    </div>
+
+    <div class="video-container">
+      <video
+        src="https://github.com/boardwalkclay1/Agromagic/releases/download/pharm/in-season.mov"
+        controls
+        preload="metadata"
+        playsinline
+        class="release-video"
+      ></video>
+    </div>
+
   </div>
 </section>
 
+<!-- ========================================
+     INTRODUCTION
+======================================== -->
 <section class="intro-section">
   <div class="wrap">
+
     <h2>More Than A Farm</h2>
 
     <p>
       AgroMagic is a living project centered on
       regenerative agriculture, camping,
       festivals, workshops, markets,
+      farm-inspired refreshments,
       community gatherings, and creative
       collaboration.
     </p>
+
   </div>
 </section>
 
-<section class="feature-grid-section">
+<!-- ========================================
+     FEATURE DIRECTORY
+======================================== -->
+<section class="feature-grid-section" id="explore">
   <div class="wrap">
+
+    <div class="section-heading">
+      <span class="eyebrow">Explore AgroMagic</span>
+      <h2>Discover What We're Growing</h2>
+      <p>
+        Explore the different experiences and projects
+        being developed across the AgroMagic community.
+      </p>
+    </div>
+
     <div class="feature-grid">
 
       <a href="/pages/farm.html" class="feature-card">
         <h3>🚜 The Farm</h3>
-        <p>Food production, regenerative practices, and agricultural education.</p>
+        <p>
+          Food production, regenerative practices,
+          and agricultural education.
+        </p>
+      </a>
+
+      <a href="/cafe/" class="feature-card cafe-feature">
+        <span class="feature-label">New Farm Experience</span>
+        <h3>☕ AgroMajic Farm Café</h3>
+        <p>
+          Discover Pharmboi's farm-inspired café concept,
+          featuring botanical refreshments, seasonal drink
+          ideas, agricultural knowledge, and a welcoming
+          countryside gathering space.
+        </p>
+        <span class="feature-link">
+          Explore the Café →
+        </span>
       </a>
 
       <a href="/pages/market.html" class="feature-card">
         <h3>🛒 The Market</h3>
-        <p>Fresh products, handmade goods, and local vendors.</p>
+        <p>
+          Fresh products, handmade goods,
+          and local vendors.
+        </p>
       </a>
 
       <a href="/pages/workshops.html" class="feature-card">
         <h3>🎓 Workshops</h3>
-        <p>Learn practical skills, farming techniques, and creative arts.</p>
+        <p>
+          Learn practical skills, farming
+          techniques, and creative arts.
+        </p>
       </a>
 
       <a href="/pages/festival.html" class="feature-card">
         <h3>🎪 AgroMagic Fest</h3>
-        <p>Music, food, community, camping, and celebration.</p>
+        <p>
+          Music, food, community, camping,
+          and celebration.
+        </p>
       </a>
 
     </div>
+
   </div>
 </section>
 
-<!-- ⭐ SECOND VIDEO SECTION (bottom of page) ⭐ -->
-<section class="video-section">
+<!-- ========================================
+     CAFÉ SPOTLIGHT
+======================================== -->
+<section class="cafe-spotlight" id="cafe">
   <div class="wrap">
-    <h2>Quick Shot Release</h2>
 
-    <video
-      src="https://github.com/boardwalkclay1/Agromagic/releases/download/pharm/quick-shot.mov"
-      controls
-      preload="metadata"
-      class="release-video"
-    ></video>
+    <div class="cafe-spotlight-content">
+      <span class="eyebrow">
+        A New AgroMagic Experience
+      </span>
+
+      <h2>
+        Rooted in the Land.
+        Crafted with Majic.
+      </h2>
+
+      <p>
+        AgroMajic Farm Café is a new concept
+        being developed by Pharmboi at the
+        Stockbridge property.
+      </p>
+
+      <p>
+        The café will bring together the farmer's
+        knowledge, botanical ingredients,
+        farm-inspired drinks, and a space for
+        guests to enjoy the agricultural atmosphere.
+      </p>
+
+      <p>
+        Plans include a botanical drink bar,
+        seasonal offerings, a future online
+        farm shop, and convenient on-property
+        ordering through Go Time technology.
+      </p>
+
+      <p class="muted">
+        The café is in development.
+        Opening dates, menu availability,
+        and ordering will be announced later.
+      </p>
+
+      <div class="buttons">
+        <a class="button" href="/cafe/">
+          Visit AgroMajic Farm Café →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================
+     SECOND VIDEO
+======================================== -->
+<section class="video-section" id="quick-shot-video">
+  <div class="wrap">
+
+    <div class="section-heading">
+      <span class="eyebrow">AgroMagic Media</span>
+      <h2>Quick Shot Release</h2>
+      <p>
+        Another look at the creative side
+        of AgroMagic and the community
+        we're building.
+      </p>
+    </div>
+
+    <div class="video-container">
+      <video
+        src="https://github.com/boardwalkclay1/Agromagic/releases/download/pharm/quick-shot.mov"
+        controls
+        preload="metadata"
+        playsinline
+        class="release-video"
+      ></video>
+    </div>
+
   </div>
 </section>
 
