@@ -3,9 +3,9 @@ main = "src/worker.js"
 compatibility_date = "2026-12-26"
 workers_dev = true
 
-# All website assets now live outside public/
+# Website files served from pages/
 [assets]
-directory = "./public"
+directory = "./pages"
 binding = "ASSETS"
 run_worker_first = true
 
