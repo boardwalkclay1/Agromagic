@@ -1,0 +1,696 @@
+@charset "UTF-8";
+
+/* =====================================================
+   AGROMAGIC
+   SHARED INNER PAGES STYLESHEET
+
+   File: /pages/css/pages.css
+
+   Loads after /css/style.css
+   Designed for Workshops and future inner pages.
+===================================================== */
+
+/* =====================================================
+   PAGE VARIABLES
+===================================================== */
+
+:root {
+  --page-forest: #174b2c;
+  --page-deep: #102f21;
+  --page-green: #4f943b;
+  --page-leaf: #78b946;
+  --page-sage: #e8f1dc;
+  --page-cream: #fffaf0;
+  --page-paper: #ffffff;
+  --page-ink: #24372a;
+  --page-muted: #637462;
+  --page-orange: #ed9238;
+  --page-gold: #f5cf65;
+  --page-border: #d8e3cf;
+
+  --page-radius: 22px;
+  --page-radius-lg: 32px;
+
+  --page-shadow:
+    0 12px 35px rgba(21, 62, 33, 0.08);
+
+  --page-shadow-hover:
+    0 24px 55px rgba(21, 62, 33, 0.15);
+
+  --page-ease:
+    cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* =====================================================
+   INNER PAGE GLOBAL STYLES
+===================================================== */
+
+.page-section {
+  position: relative;
+  padding: clamp(65px, 8vw, 110px) 0;
+}
+
+.page-section:nth-of-type(even) {
+  background: rgba(235, 244, 224, 0.42);
+}
+
+.page-section .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.page-section h2 {
+  margin-bottom: 22px;
+}
+
+.page-section p {
+  color: var(--page-muted);
+  line-height: 1.9;
+}
+
+.page-section .eyebrow {
+  margin-bottom: 15px;
+}
+
+.page-lead {
+  max-width: 740px;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.9;
+}
+
+/* =====================================================
+   SHARED INNER PAGE HERO
+===================================================== */
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: clamp(85px, 11vw, 150px) 0;
+
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 255, 255, 0.48),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 10% 85%,
+      rgba(255, 210, 100, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #e5f1d5 0%,
+      #d5e8c5 55%,
+      #c4dda9 100%
+    );
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 520px;
+  height: 520px;
+
+  right: -180px;
+  top: -220px;
+
+  border: 1px solid rgba(38, 105, 50, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 60px rgba(255, 255, 255, 0.09),
+    0 0 0 125px rgba(255, 255, 255, 0.06);
+
+  pointer-events: none;
+}
+
+.page-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  max-width: 900px;
+  margin: 18px 0 26px;
+
+  color: var(--page-forest);
+
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.05;
+}
+
+.page-hero .page-lead {
+  margin-bottom: 32px;
+  color: #4c654c;
+}
+
+.page-hero .buttons {
+  margin-bottom: 26px;
+}
+
+.page-status {
+  display: inline-block;
+
+  max-width: 650px;
+  margin: 0;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(63, 117, 52, 0.18);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  color: var(--page-forest);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* =====================================================
+   WORKSHOPS HERO VARIATION
+===================================================== */
+
+.workshops-hero {
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 214, 117, 0.36),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 8% 90%,
+      rgba(126, 187, 81, 0.25),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #f7f2df 0%,
+      #e6edcf 48%,
+      #d1e4b8 100%
+    );
+}
+
+.workshops-hero::after {
+  content: "✦";
+  position: absolute;
+
+  right: 10%;
+  bottom: 8%;
+
+  color: rgba(49, 113, 49, 0.13);
+  font-size: clamp(130px, 22vw, 330px);
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.page-intro {
+  max-width: 850px;
+  text-align: center;
+}
+
+.page-intro h2 {
+  margin: 0 auto 25px;
+  max-width: 760px;
+}
+
+.page-intro p {
+  max-width: 780px;
+  margin: 0 auto 20px;
+  font-size: 1.08rem;
+}
+
+/* =====================================================
+   SHARED SECTION HEADINGS
+===================================================== */
+
+.page-section .section-heading {
+  max-width: 790px;
+  margin-bottom: 42px;
+}
+
+.page-section .section-heading h2 {
+  margin: 10px 0 20px;
+}
+
+.page-section .section-heading p {
+  max-width: 700px;
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   WORKSHOP CATEGORY GRID
+===================================================== */
+
+.workshop-section {
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(139, 196, 98, 0.12),
+      transparent 35%
+    ),
+    #f4f8ed;
+}
+
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =====================================================
+   WORKSHOP CARDS
+===================================================== */
+
+.workshop-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 34px 30px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--page-border);
+  border-radius: var(--page-radius);
+
+  background: var(--page-paper);
+  box-shadow: var(--page-shadow);
+
+  transition:
+    transform 0.3s var(--page-ease),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.workshop-card::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--page-green),
+    var(--page-leaf),
+    var(--page-gold)
+  );
+}
+
+.workshop-card:hover {
+  transform: translateY(-8px);
+  border-color: #afcf9e;
+  box-shadow: var(--page-shadow-hover);
+}
+
+.workshop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin-bottom: 24px;
+
+  border-radius: 20px;
+  background: #edf5e5;
+
+  font-size: 39px;
+  line-height: 1;
+}
+
+.workshop-card h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+
+.workshop-card p {
+  margin-bottom: 22px;
+  color: var(--page-muted);
+  font-size: 0.95rem;
+}
+
+.workshop-card ul {
+  margin: 0 0 24px;
+  padding-left: 21px;
+
+  color: var(--page-ink);
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.workshop-card li {
+  padding-left: 4px;
+  margin-bottom: 5px;
+}
+
+.workshop-card li::marker {
+  color: var(--page-green);
+}
+
+.workshop-card .text-link {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* =====================================================
+   WORKSHOP PROCESS
+===================================================== */
+
+.workshop-process {
+  background: #fffaf0;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.process-card {
+  min-width: 0;
+  padding: 30px 25px;
+
+  border: 1px solid #e5e4d4;
+  border-radius: var(--page-radius);
+
+  background: #fff;
+  box-shadow: var(--page-shadow);
+}
+
+.process-card .number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: 25px;
+
+  border-radius: 15px;
+
+  background: #e8f3dd;
+  color: var(--page-forest);
+
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.process-card h3 {
+  margin-bottom: 13px;
+  font-size: 1.5rem;
+}
+
+.process-card p {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+}
+
+/* =====================================================
+   INSTRUCTOR SECTION
+===================================================== */
+
+.instructor-section {
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(255, 212, 71, 0.14),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #edf5e5,
+      #dcebcf
+    );
+}
+
+.instructor-panel {
+  max-width: 900px;
+  margin-inline: auto;
+
+  padding: clamp(35px, 6vw, 70px);
+
+  border: 1px solid rgba(63, 115, 54, 0.14);
+  border-radius: var(--page-radius-lg);
+
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: var(--page-shadow-hover);
+}
+
+.instructor-panel h2 {
+  max-width: 740px;
+  margin: 10px 0 24px;
+}
+
+.instructor-panel p {
+  max-width: 740px;
+  font-size: 1.03rem;
+}
+
+.instructor-panel .button {
+  margin-top: 15px;
+}
+
+/* =====================================================
+   WORKSHOP AVAILABILITY
+===================================================== */
+
+.workshop-availability {
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(125, 185, 70, 0.25),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      var(--page-deep),
+      var(--page-forest),
+      #356e3c
+    );
+}
+
+.availability-panel {
+  max-width: 850px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.availability-panel .eyebrow {
+  color: var(--page-gold);
+}
+
+.availability-panel h2 {
+  margin: 15px 0 25px;
+  color: white;
+}
+
+.availability-panel p {
+  max-width: 710px;
+  margin: 0 auto 20px;
+
+  color: #e1eddd;
+  font-size: 1.04rem;
+}
+
+.availability-panel .button {
+  margin-top: 18px;
+  border-color: var(--page-gold);
+  background: var(--page-gold);
+  color: var(--page-deep);
+}
+
+.availability-panel .button:hover {
+  background: #ffe18a;
+}
+
+/* =====================================================
+   INNER PAGE FOOTER
+===================================================== */
+
+.page-section + .footer {
+  margin-top: 0;
+}
+
+.footer .wrap > h2 {
+  margin-bottom: 20px;
+}
+
+.footer .buttons {
+  margin: 25px 0 35px;
+}
+
+.footer .button.secondary {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: white;
+}
+
+.footer .button.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.footer .wrap > p:last-child {
+  margin-top: 35px;
+  color: #b8cbb5;
+  font-size: 0.85rem;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+  .workshop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   SMALL TABLET
+===================================================== */
+
+@media (max-width: 800px) {
+  .page-hero {
+    padding: 85px 0;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+  }
+
+  .page-section {
+    padding: 70px 0;
+  }
+
+  .workshop-card {
+    padding: 30px 25px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 640px) {
+  .page-hero {
+    padding: 65px 0 75px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .page-hero .page-lead {
+    font-size: 1rem;
+  }
+
+  .page-status {
+    font-size: 0.82rem;
+  }
+
+  .page-section {
+    padding: 55px 0;
+  }
+
+  .page-intro p {
+    font-size: 1rem;
+  }
+
+  .workshop-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .workshop-card,
+  .process-card {
+    padding: 28px 24px;
+  }
+
+  .workshop-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 34px;
+  }
+
+  .workshop-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .instructor-panel {
+    padding: 35px 25px;
+  }
+
+  .availability-panel p {
+    font-size: 1rem;
+  }
+
+  .availability-panel .button {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+/* =====================================================
+   VERY SMALL DEVICES
+===================================================== */
+
+@media (max-width: 380px) {
+  .page-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .workshop-card,
+  .process-card {
+    padding: 25px 20px;
+  }
+
+  .instructor-panel {
+    padding: 30px 20px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-card,
+  .process-card {
+    transition: none;
+  }
+
+  .workshop-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .workshop-card,
+  .process-card,
+  .instructor-panel {
+    border-width: 2px;
+  }
+}
